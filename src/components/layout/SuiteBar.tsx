@@ -4,6 +4,7 @@ export const SuiteBar: React.FC = () => {
   const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
+  const contactUrl = `${portalUrl}#contact`;
 
   return (
     <div className="bg-[#070b13] border-b border-border/80 text-[11px] font-mono text-text-secondary">
@@ -26,9 +27,16 @@ export const SuiteBar: React.FC = () => {
             &bull; KASLR Lab
           </span>
         </nav>
-        <span>
-          engineered by <strong className="text-text-primary">the 0utspoken</strong>
-        </span>
+        <a
+          href={contactUrl}
+          className="hover:text-text-primary transition-colors"
+          title="Contact & Author Profile"
+        >
+          engineered by{' '}
+          <strong className="text-text-primary underline decoration-accent-kernel/50 underline-offset-2">
+            the 0utspoken
+          </strong>
+        </a>
       </div>
     </div>
   );

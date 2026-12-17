@@ -173,7 +173,7 @@ const App: React.FC = () => {
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"
               >
-                GitHub Source &nearr;
+                GitHub Source ↗
               </a>
             </div>
           </div>
