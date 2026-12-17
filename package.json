@@ -1,6 +1,7 @@
 {
   "name": "kernel-hunter",
   "description": "Browser-based Linux Kernel exploitation simulator. Learn KASLR bypass techniques through interactive challenges.",
+  "author": "the 0utspoken (m4rba4s)",
   "keywords": [
     "security",
     "linux-kernel",
@@ -10,7 +11,7 @@
     "ebpf"
   ],
   "private": true,
-  "version": "0.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -19,6 +20,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "framer-motion": "^12.23.26",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -33,7 +35,6 @@
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
-    "framer-motion": "^12.23.26",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, memo, useMemo } from 'react';
 import type { TerminalLine } from '../../types';
 import { generateId } from '../../utils/format';
-import { sanitizeCommand, escapeHtml } from '../../utils/sanitize';
+import { sanitizeCommand } from '../../utils/sanitize';
 
 interface TerminalProps {
   lines: TerminalLine[];
@@ -20,21 +20,31 @@ const lineTypeStyles: Record<TerminalLine['type'], string> = {
   info: 'text-accent-timing',
 };
 
-// Memoized line component to prevent re-renders
+// Memoized line component with pure React JSX hex-address highlighting (no raw HTML injection)
+const HEX_TOKEN_RE = /^(0x[0-9a-fA-F]+|ffffffff[0-9a-fA-F]{8})$/;
+
 const TerminalLineComponent = memo(({ line, prompt }: { line: TerminalLine; prompt: string }) => {
-  const formattedContent = useMemo(() => {
-    return escapeHtml(line.content).replace(
-      /(0x[0-9a-fA-F]+|ffffffff[0-9a-fA-F]{8})/g,
-      '<span class="text-accent-leak hex-address">$1</span>'
-    );
-  }, [line.content]);
+  const parts = useMemo(
+    () => line.content.split(/(0x[0-9a-fA-F]+|ffffffff[0-9a-fA-F]{8})/g),
+    [line.content]
+  );
 
   return (
     <div className={`whitespace-pre-wrap break-all ${lineTypeStyles[line.type]}`}>
       {line.type === 'input' && (
         <span className="text-accent-kernel mr-2">{prompt}</span>
       )}
-      <span dangerouslySetInnerHTML={{ __html: formattedContent }} />
+      <span>
+        {parts.map((part, idx) =>
+          HEX_TOKEN_RE.test(part) ? (
+            <span key={idx} className="text-accent-leak hex-address">
+              {part}
+            </span>
+          ) : (
+            part
+          )
+        )}
+      </span>
     </div>
   );
 });

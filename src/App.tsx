@@ -1,13 +1,7 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GameHeader } from './components/layout/GameHeader';
 import { StatusBar, VictoryScreen } from './components/layout/StatusBar';
-import { Level1Kallsyms } from './components/levels/Level1Kallsyms';
-import { Level2Dmesg } from './components/levels/Level2Dmesg';
-import { Level3Timing } from './components/levels/Level3Timing';
-import { Level4Debugfs } from './components/levels/Level4Debugfs';
-import { Level5Spectre } from './components/levels/Level5Spectre';
-import { Level6Ebpf } from './components/levels/Level6Ebpf';
 import { useKernel } from './hooks/useKernel';
 import { useLevel } from './hooks/useLevel';
 import { useTimer } from './hooks/useTimer';
@@ -16,6 +10,25 @@ import { LEVELS } from './data/levels';
 import type { LevelId } from './types';
 import { Button } from './components/common/Button';
 import { Card } from './components/common/Card';
+
+const Level1Kallsyms = lazy(() =>
+  import('./components/levels/Level1Kallsyms').then((m) => ({ default: m.Level1Kallsyms }))
+);
+const Level2Dmesg = lazy(() =>
+  import('./components/levels/Level2Dmesg').then((m) => ({ default: m.Level2Dmesg }))
+);
+const Level3Timing = lazy(() =>
+  import('./components/levels/Level3Timing').then((m) => ({ default: m.Level3Timing }))
+);
+const Level4Debugfs = lazy(() =>
+  import('./components/levels/Level4Debugfs').then((m) => ({ default: m.Level4Debugfs }))
+);
+const Level5Spectre = lazy(() =>
+  import('./components/levels/Level5Spectre').then((m) => ({ default: m.Level5Spectre }))
+);
+const Level6Ebpf = lazy(() =>
+  import('./components/levels/Level6Ebpf').then((m) => ({ default: m.Level6Ebpf }))
+);
 
 const App: React.FC = () => {
   const kernel = useKernel();
@@ -139,6 +152,22 @@ const App: React.FC = () => {
             >
               "Find the kernel. Break the protection. Get root."
             </motion.p>
+            <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
+              <a
+                href="https://low-level-labs.org/"
+                className="px-3 py-1.5 rounded border border-border bg-bg-secondary text-xs text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
+              >
+                &larr; Back to low-level-labs.org
+              </a>
+              <a
+                href="https://github.com/m4rba4s/KASLR-advantures"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded border border-border bg-bg-secondary text-xs text-text-secondary hover:text-text-primary transition-colors"
+              >
+                GitHub Source &nearr;
+              </a>
+            </div>
           </div>
         </header>
 
@@ -343,7 +372,15 @@ const App: React.FC = () => {
       />
 
       <main className="flex-1 container mx-auto px-4 py-4 overflow-auto">
-        {renderLevel()}
+        <Suspense
+          fallback={
+            <div className="p-8 text-center font-mono text-sm text-text-secondary">
+              Loading kernel challenge module...
+            </div>
+          }
+        >
+          {renderLevel()}
+        </Suspense>
       </main>
 
       <StatusBar

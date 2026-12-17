@@ -26,7 +26,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
   return (
     <header className="bg-bg-primary border-b border-border">
       <div className="container mx-auto px-4 py-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
           {/* Logo / Title */}
           <div className="flex items-center gap-3">
             <motion.span
@@ -37,15 +37,15 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
               K
             </motion.span>
             <div>
-              <h1 className="text-xl font-bold text-accent-kernel">
+              <h1 className="text-lg sm:text-xl font-bold text-accent-kernel">
                 KERNEL HUNTER
               </h1>
-              <p className="text-xs text-text-dim">KASLR Bypass Training</p>
+              <p className="text-xs text-text-dim">KASLR Bypass Training &bull; by the 0utspoken</p>
             </div>
           </div>
 
-          {/* Level indicator */}
-          <div className="flex items-center gap-6">
+          {/* Level indicator & Hub links */}
+          <div className="flex items-center gap-3 sm:gap-5 flex-wrap">
             <div className="text-center">
               <div className="text-xs text-text-dim uppercase tracking-wider">
                 Level
@@ -97,8 +97,22 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
               <div className="font-bold">{hintsRemaining}/3</div>
             </motion.button>
 
-            {/* Settings / Help buttons */}
-            <div className="flex gap-2">
+            {/* Settings / Help / Hub links */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <a
+                href="https://low-level-labs.org/"
+                className="px-2.5 py-1.5 rounded border border-border text-xs text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
+              >
+                &larr; Portal
+              </a>
+              <a
+                href="https://github.com/m4rba4s/KASLR-advantures"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1.5 text-xs text-text-dim hover:text-text-primary transition-colors"
+              >
+                GitHub &nearr;
+              </a>
               {onHelpClick && (
                 <button
                   onClick={onHelpClick}
