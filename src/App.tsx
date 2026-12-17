@@ -43,6 +43,18 @@ const App: React.FC = () => {
   } | null>(null);
   const [showLevelSelect, setShowLevelSelect] = useState(true);
   const [showHelp, setShowHelp] = useState(false);
+  const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
+  const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
+  const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
+
+  useEffect(() => {
+    if (!showHelp) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowHelp(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showHelp]);
 
   // Configure kernel for current level
   const { configureForLevel } = kernel;
@@ -127,12 +139,15 @@ const App: React.FC = () => {
     return (
       <div className="min-h-screen bg-bg-void flex flex-col">
         {/* Header */}
-        <header className="bg-bg-primary border-b border-border py-6">
+        <header className="bg-bg-primary/95 border-b border-border py-7">
           <div className="container mx-auto px-4 text-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-kernel/35 bg-accent-kernel/10 text-accent-kernel font-mono text-xs mb-3">
+              LINUX KERNEL SECURITY LAB &bull; {level.completedLevels.size}/6 MISSIONS CLEARED
+            </div>
             <motion.h1
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl font-bold text-accent-kernel mb-2"
+              className="text-3xl sm:text-4xl font-bold font-mono text-accent-kernel mb-2"
             >
               KERNEL HUNTER
             </motion.h1>
@@ -142,7 +157,7 @@ const App: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-text-secondary"
             >
-              KASLR Bypass Training Simulator
+              KASLR Bypass Training Simulator &bull; by the 0utspoken
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
@@ -152,18 +167,24 @@ const App: React.FC = () => {
             >
               "Find the kernel. Break the protection. Get root."
             </motion.p>
-            <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
+            <div className="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
               <a
-                href="https://low-level-labs.org/"
-                className="px-3 py-1.5 rounded border border-border bg-bg-secondary text-xs text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
+                href={portalUrl}
+                className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
               >
-                &larr; Back to low-level-labs.org
+                &larr; Back to Portal
+              </a>
+              <a
+                href={aslrUrl}
+                className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-kernel transition-colors"
+              >
+                ASLR Simulator
               </a>
               <a
                 href="https://github.com/m4rba4s/KASLR-advantures"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded border border-border bg-bg-secondary text-xs text-text-secondary hover:text-text-primary transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"
               >
                 GitHub Source &nearr;
               </a>

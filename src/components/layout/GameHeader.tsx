@@ -22,22 +22,25 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
   onHelpClick,
 }) => {
   const level = LEVELS.find((l) => l.id === currentLevel);
+  const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
+  const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
+  const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
 
   return (
-    <header className="bg-bg-primary border-b border-border">
+    <header className="bg-bg-primary/95 backdrop-blur border-b border-border">
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           {/* Logo / Title */}
           <div className="flex items-center gap-3">
-            <motion.span
-              initial={{ opacity: 0, scale: 0.8 }}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-2xl"
+              className="w-9 h-9 rounded-lg bg-accent-kernel/15 border border-accent-kernel/40 flex items-center justify-center font-mono font-bold text-accent-kernel text-sm shrink-0"
             >
-              K
-            </motion.span>
+              KH
+            </motion.div>
             <div>
-              <h1 className="text-lg sm:text-xl font-bold text-accent-kernel">
+              <h1 className="text-base sm:text-lg font-bold font-mono text-accent-kernel">
                 KERNEL HUNTER
               </h1>
               <p className="text-xs text-text-dim">KASLR Bypass Training &bull; by the 0utspoken</p>
@@ -100,24 +103,31 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
             {/* Settings / Help / Hub links */}
             <div className="flex items-center gap-2 flex-wrap">
               <a
-                href="https://low-level-labs.org/"
-                className="px-2.5 py-1.5 rounded border border-border text-xs text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
+                href={portalUrl}
+                className="px-2.5 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
               >
                 &larr; Portal
+              </a>
+              <a
+                href={aslrUrl}
+                className="px-2.5 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-kernel transition-colors"
+              >
+                ASLR Lab
               </a>
               <a
                 href="https://github.com/m4rba4s/KASLR-advantures"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2 py-1.5 text-xs text-text-dim hover:text-text-primary transition-colors"
+                className="px-2 py-1.5 text-xs font-mono text-text-dim hover:text-text-primary transition-colors"
               >
                 GitHub &nearr;
               </a>
               {onHelpClick && (
                 <button
                   onClick={onHelpClick}
-                  className="p-2 text-text-dim hover:text-text-primary transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg border border-border text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
                   title="Help"
+                  aria-label="Open help dialog"
                 >
                   ?
                 </button>
@@ -125,10 +135,10 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
               {onSettingsClick && (
                 <button
                   onClick={onSettingsClick}
-                  className="p-2 text-text-dim hover:text-text-primary transition-colors"
-                  title="Settings"
+                  className="px-2.5 py-1.5 rounded-lg border border-border text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-kernel transition-colors"
+                  title="Back to Mission Select"
                 >
-                  S
+                  Levels
                 </button>
               )}
             </div>

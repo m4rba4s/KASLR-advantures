@@ -18,17 +18,47 @@ interface UseLevelReturn {
   resetProgress: () => void;
 }
 
+const isValidLevelId = (val: number): val is LevelId =>
+  Number.isInteger(val) && val >= 1 && val <= 6;
+
 const loadProgress = (): Partial<LevelState> => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const data = JSON.parse(saved);
-      return {
-        completed: new Set(data.completed || []),
-        hintsUsed: new Map(Object.entries(data.hintsUsed || {}).map(([k, v]) => [Number(k) as LevelId, v as number])),
-        times: new Map(Object.entries(data.times || {}).map(([k, v]) => [Number(k) as LevelId, v as number])),
-      };
+    if (!saved) return {};
+    const data: unknown = JSON.parse(saved);
+    if (typeof data !== 'object' || data === null || Array.isArray(data)) return {};
+    const record = data as Record<string, unknown>;
+
+    const completed = new Set<LevelId>();
+    if (Array.isArray(record.completed)) {
+      for (const item of record.completed) {
+        if (typeof item === 'number' && isValidLevelId(item)) {
+          completed.add(item);
+        }
+      }
     }
+
+    const hintsUsed = new Map<LevelId, number>();
+    if (typeof record.hintsUsed === 'object' && record.hintsUsed !== null && !Array.isArray(record.hintsUsed)) {
+      for (const [k, v] of Object.entries(record.hintsUsed as Record<string, unknown>)) {
+        const lid = Number(k);
+        if (isValidLevelId(lid) && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+          hintsUsed.set(lid, Math.floor(v));
+        }
+      }
+    }
+
+    const times = new Map<LevelId, number>();
+    if (typeof record.times === 'object' && record.times !== null && !Array.isArray(record.times)) {
+      for (const [k, v] of Object.entries(record.times as Record<string, unknown>)) {
+        const lid = Number(k);
+        if (isValidLevelId(lid) && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+          times.set(lid, v);
+        }
+      }
+    }
+
+    return { completed, hintsUsed, times };
   } catch (e) {
     console.error('Failed to load progress:', e);
   }

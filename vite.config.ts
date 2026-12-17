@@ -11,9 +11,9 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          motion: ['framer-motion'],
+        manualChunks(id) {
+          if (id.includes('node_modules/framer-motion')) return 'motion';
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react';
         },
       },
     },
