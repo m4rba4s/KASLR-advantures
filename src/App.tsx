@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GameHeader } from './components/layout/GameHeader';
+import { SuiteBar } from './components/layout/SuiteBar';
 import { StatusBar, VictoryScreen } from './components/layout/StatusBar';
 import { useKernel } from './hooks/useKernel';
 import { useLevel } from './hooks/useLevel';
@@ -43,9 +44,6 @@ const App: React.FC = () => {
   } | null>(null);
   const [showLevelSelect, setShowLevelSelect] = useState(true);
   const [showHelp, setShowHelp] = useState(false);
-  const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
-  const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
-  const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
 
   useEffect(() => {
     if (!showHelp) return;
@@ -138,6 +136,7 @@ const App: React.FC = () => {
   if (showLevelSelect) {
     return (
       <div className="min-h-screen bg-bg-void flex flex-col">
+        <SuiteBar />
         {/* Header */}
         <header className="bg-bg-primary/95 border-b border-border py-7">
           <div className="container mx-auto px-4 text-center">
@@ -168,18 +167,6 @@ const App: React.FC = () => {
               "Find the kernel. Break the protection. Get root."
             </motion.p>
             <div className="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
-              <a
-                href={portalUrl}
-                className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
-              >
-                &larr; Back to Portal
-              </a>
-              <a
-                href={aslrUrl}
-                className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-kernel transition-colors"
-              >
-                ASLR Simulator
-              </a>
               <a
                 href="https://github.com/m4rba4s/KASLR-advantures"
                 target="_blank"
@@ -383,6 +370,7 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-bg-void flex flex-col">
+      <SuiteBar />
       <GameHeader
         currentLevel={level.currentLevel}
         time={timer.time}

@@ -1,0 +1,35 @@
+import React from 'react';
+
+export const SuiteBar: React.FC = () => {
+  const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
+  const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
+  const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
+
+  return (
+    <div className="bg-[#070b13] border-b border-border/80 text-[11px] font-mono text-text-secondary">
+      <div className="container mx-auto px-4 py-1.5 flex items-center justify-between gap-2 flex-wrap">
+        <span>LOW-LEVEL-LABS.ORG</span>
+        <nav className="flex items-center gap-1.5 flex-wrap" aria-label="Low-Level Labs Suite">
+          <a
+            href={portalUrl}
+            className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border hover:text-text-primary transition-colors"
+          >
+            ScopeScan Engine
+          </a>
+          <a
+            href={aslrUrl}
+            className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border hover:text-text-primary transition-colors"
+          >
+            ASLR Lab
+          </a>
+          <span className="px-2.5 py-0.5 rounded-full border border-accent-kernel/50 bg-accent-kernel/15 text-text-primary font-bold">
+            &bull; KASLR Lab
+          </span>
+        </nav>
+        <span>
+          engineered by <strong className="text-text-primary">the 0utspoken</strong>
+        </span>
+      </div>
+    </div>
+  );
+};

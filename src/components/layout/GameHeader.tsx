@@ -22,9 +22,6 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
   onHelpClick,
 }) => {
   const level = LEVELS.find((l) => l.id === currentLevel);
-  const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
-  const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
-  const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
 
   return (
     <header className="bg-bg-primary/95 backdrop-blur border-b border-border">
@@ -100,25 +97,13 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
               <div className="font-bold">{hintsRemaining}/3</div>
             </motion.button>
 
-            {/* Settings / Help / Hub links */}
+            {/* Settings / Help / Source */}
             <div className="flex items-center gap-2 flex-wrap">
-              <a
-                href={portalUrl}
-                className="px-2.5 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-timing transition-colors"
-              >
-                &larr; Portal
-              </a>
-              <a
-                href={aslrUrl}
-                className="px-2.5 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary hover:border-accent-kernel transition-colors"
-              >
-                ASLR Lab
-              </a>
               <a
                 href="https://github.com/m4rba4s/KASLR-advantures"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2 py-1.5 text-xs font-mono text-text-dim hover:text-text-primary transition-colors"
+                className="px-2.5 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"
               >
                 GitHub &nearr;
               </a>
