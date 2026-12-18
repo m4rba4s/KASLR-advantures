@@ -9,26 +9,26 @@ export interface CveInfo {
 }
 
 export const CVE_DATABASE: Record<string, CveInfo> = {
-  'pre-kernel-4.15': {
-    id: 'N/A',
-    name: 'kptr_restrict default',
-    year: 2017,
+  'kptr-restrict': {
+    id: 'kptr_restrict=0',
+    name: 'Exposed /proc/kallsyms',
+    year: 2011,
     severity: 'medium',
-    description: 'Before kernel 4.15, kptr_restrict defaulted to 0, exposing kernel pointers via /proc/kallsyms to all users.',
+    description: 'Introduced in Linux 2.6.38; when kernel.kptr_restrict=0 (distro-dependent default), /proc/kallsyms exposes raw kernel symbol addresses. Linux 4.15 added %p pointer hashing separately.',
     mitigation: 'Set kernel.kptr_restrict=1 or 2 in sysctl.conf',
     references: [
-      'https://www.kernel.org/doc/Documentation/sysctl/kernel.txt',
+      'https://docs.kernel.org/admin-guide/sysctl/kernel.html',
     ],
   },
-  'CVE-2017-5972': {
-    id: 'CVE-2017-5972',
-    name: 'dmesg pointer leak',
-    year: 2017,
+  'CVE-2018-7273': {
+    id: 'CVE-2018-7273',
+    name: 'dmesg kernel pointer leak',
+    year: 2018,
     severity: 'medium',
-    description: 'Various kernel subsystems log pointer values to dmesg, bypassing kptr_restrict protections.',
-    mitigation: 'Set kernel.dmesg_restrict=1 and audit drivers for pointer leaks',
+    description: 'The show_floppy function in drivers/block/floppy.c (Linux kernel <= 4.15.4) logged internal kernel pointer addresses to dmesg via printk, allowing local users to bypass KASLR.',
+    mitigation: 'Update Linux kernel > 4.15.4, set kernel.dmesg_restrict=1, and audit %p printk callers',
     references: [
-      'https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5972',
+      'https://nvd.nist.gov/vuln/detail/CVE-2018-7273',
     ],
   },
   'CVE-2017-1000379': {

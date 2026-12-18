@@ -18,7 +18,7 @@ Key symbols at kernel base:
 - startup_64: Entry point at offset 0x0
 - _text: Start of kernel text section
 - _stext: Start of kernel code`,
-    cveReference: 'Pre-kernel 4.15 default behavior',
+    cveReference: 'kptr_restrict=0 (sysctl misconfig; %p hashing added in Linux 4.15)',
     hints: [
       'Use cat /proc/kallsyms to view the kernel symbol table',
       'Look for symbols like startup_64 or _text - they mark the kernel base',
@@ -47,7 +47,7 @@ Common leaked symbols and their typical offsets:
 - USB structures: around 0xc23450
 - ACPI roots: around 0xd10000
 - Network devices: around 0xc80000`,
-    cveReference: 'CVE-2017-5972',
+    cveReference: 'CVE-2018-7273 (floppy dmesg pointer leak)',
     hints: [
       'Search dmesg for hex addresses starting with ffffffff8',
       'Use the offset calculator - if you see 0xffffffff81c23450, subtract 0xc23450',
