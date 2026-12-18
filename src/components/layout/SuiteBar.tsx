@@ -9,7 +9,12 @@ export const SuiteBar: React.FC = () => {
   return (
     <div className="bg-[#070b13] border-b border-border/80 text-[11px] font-mono text-text-secondary">
       <div className="container mx-auto px-4 py-1.5 flex items-center justify-between gap-2 flex-wrap">
-        <span>LOW-LEVEL-LABS.ORG</span>
+        <div className="flex flex-col leading-tight">
+          <span>LOW-LEVEL-LABS.ORG</span>
+          <span className="text-[9px] tracking-[0.08em] text-text-secondary/60 mt-0.5">
+            6D 65 6C 74 69 6E 67 5F 72 65 61 6C 69 74 79
+          </span>
+        </div>
         <nav className="flex items-center gap-1.5 flex-wrap" aria-label="Low-Level Labs Suite">
           <a
             href={portalUrl}
