@@ -167,6 +167,17 @@ const App: React.FC = () => {
               "Find the kernel. Break the protection. Get root."
             </motion.p>
             <div className="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
+              <button
+                type="button"
+                onClick={level.toggleFreeExplore}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors ${
+                  level.freeExplore
+                    ? 'border-accent-success/50 bg-accent-success/15 text-accent-success'
+                    : 'border-border bg-bg-secondary text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {level.freeExplore ? 'Free Explore: ON (All Unlocked)' : 'Guided Mode (Sequential)'}
+              </button>
               <a
                 href="https://github.com/m4rba4s/KASLR-advantures"
                 target="_blank"

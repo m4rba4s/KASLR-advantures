@@ -3,11 +3,14 @@ import type { LevelId, LevelState } from '../types';
 import { LEVELS } from '../data/levels';
 
 const STORAGE_KEY = 'kernel-hunter-progress';
+const FREE_EXPLORE_KEY = 'kaslr-free-explore';
 
 interface UseLevelReturn {
   currentLevel: LevelId;
   completedLevels: Set<LevelId>;
   hintsUsed: number;
+  freeExplore: boolean;
+  toggleFreeExplore: () => void;
   setLevel: (level: LevelId) => void;
   completeLevel: (level: LevelId, time: number) => void;
   useHint: () => number;
@@ -89,6 +92,26 @@ export const useLevel = (): UseLevelReturn => {
       startTime: null,
     };
   });
+  const [freeExplore, setFreeExplore] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(FREE_EXPLORE_KEY);
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleFreeExplore = useCallback(() => {
+    setFreeExplore((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(FREE_EXPLORE_KEY, next ? '1' : '0');
+      } catch {
+        // ignore quota/private-mode errors
+      }
+      return next;
+    });
+  }, []);
 
   // Save progress on state changes
   useEffect(() => {
@@ -165,11 +188,11 @@ export const useLevel = (): UseLevelReturn => {
 
   const isLevelUnlocked = useCallback(
     (level: LevelId): boolean => {
-      if (level === 1) return true;
+      if (freeExplore || level === 1) return true;
       // A level is unlocked if the previous level is completed
       return state.completed.has((level - 1) as LevelId);
     },
-    [state.completed]
+    [freeExplore, state.completed]
   );
 
   const getLevelTime = useCallback(
@@ -195,6 +218,8 @@ export const useLevel = (): UseLevelReturn => {
       currentLevel: state.currentLevel,
       completedLevels: state.completed,
       hintsUsed: state.hintsUsed.get(state.currentLevel) || 0,
+      freeExplore,
+      toggleFreeExplore,
       setLevel,
       completeLevel,
       useHint,
@@ -208,6 +233,8 @@ export const useLevel = (): UseLevelReturn => {
       state.currentLevel,
       state.completed,
       state.hintsUsed,
+      freeExplore,
+      toggleFreeExplore,
       setLevel,
       completeLevel,
       useHint,

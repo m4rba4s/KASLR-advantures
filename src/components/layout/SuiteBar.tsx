@@ -4,7 +4,7 @@ export const SuiteBar: React.FC = () => {
   const isSuite = import.meta.env.BASE_URL.startsWith('/labs/');
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
-  const ebpfUrl = isSuite ? '/#ebpf' : 'https://low-level-labs.org/#ebpf';
+  const ebpfUrl = isSuite ? '/labs/ebpf/' : 'https://low-level-labs.org/labs/ebpf/';
   const contactUrl = `${portalUrl}#contact`;
 
   return (
