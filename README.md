@@ -1,6 +1,8 @@
-# Kernel Hunter - KASLR Bypass Training Simulator
+# Kernel Hunter — KASLR Bypass Training Simulator
 
-Interactive educational game for learning kernel security techniques through hands-on challenges.
+Live demo: **[https://low-level-labs.org/labs/kaslr/](https://low-level-labs.org/labs/kaslr/)** • Part of **[Low-Level Labs](https://low-level-labs.org)**
+
+Interactive client-side simulator for learning Linux kernel KASLR concepts and mitigations through 6 hands-on levels.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
 ![React](https://img.shields.io/badge/React-19-61dafb)
@@ -13,35 +15,21 @@ Kernel Hunter is a client-side security education simulator that teaches KASLR (
 
 | Level | Name | Technique | CVE Reference |
 |-------|------|-----------|---------------|
-| 1 | Loose Lips | /proc/kallsyms leak | Pre-kernel 4.15 |
-| 2 | Chatty Kernel | dmesg pointer leak | CVE-2017-5972 |
-| 3 | Timing is Everything | Prefetch side-channel | CVE-2017-1000379 |
+| 1 | Loose Lips | /proc/kallsyms leak | `kptr_restrict=0` |
+| 2 | Chatty Kernel | dmesg pointer leak | `dmesg_restrict=0` / kernel log exposure |
+| 3 | Timing is Everything | Prefetch side-channel | Microarchitectural timing |
 | 4 | Debug Me | debugfs infoleak | Misconfiguration |
 | 5 | Spectre's Ghost | Cache timing attack | CVE-2017-5753 |
 | 6 | eBPF Escape | Verifier bypass | CVE-2020-8835 |
 
 ## Quick Start
 
-### Development
-
 ```bash
-# Install dependencies
-npm install
+# One-command local start
+npm install && npm run dev
 
-# Start dev server
-npm run dev
-
-# Open http://localhost:5173
-```
-
-### Production Build
-
-```bash
-# Build for production
+# Production build
 npm run build
-
-# Preview production build
-npm run preview
 ```
 
 ### Docker
@@ -574,6 +562,12 @@ export const useLevel = () => {
   return { ...state, completeLevel, isLevelUnlocked };
 };
 ```
+
+## What This Simulator Does NOT Do
+
+- Does not access real kernel memory, `/proc/kallsyms`, `dmesg`, or `debugfs`.
+- Does not execute real eBPF bytecode, speculative execution attacks, or CPU timing side-channels.
+- Models kernel protections conceptually for defensive and educational training only.
 
 ## Security Notes
 
