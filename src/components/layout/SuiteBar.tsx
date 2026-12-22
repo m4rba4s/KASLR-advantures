@@ -5,6 +5,8 @@ export const SuiteBar: React.FC = () => {
   const portalUrl = isSuite ? '/' : 'https://low-level-labs.org/';
   const aslrUrl = isSuite ? '/labs/aslr/' : 'https://low-level-labs.org/labs/aslr/';
   const ebpfUrl = isSuite ? '/labs/ebpf/' : 'https://low-level-labs.org/labs/ebpf/';
+  const researchUrl = isSuite ? '/research/' : 'https://low-level-labs.org/research/';
+  const writeupUrl = isSuite ? '/writeups/tls-serverhello/' : 'https://low-level-labs.org/writeups/tls-serverhello/';
   const contactUrl = `${portalUrl}#contact`;
 
   return (
@@ -25,7 +27,7 @@ export const SuiteBar: React.FC = () => {
             href={portalUrl}
             className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border hover:text-text-primary transition-colors"
           >
-            ScopeScan Engine
+            Audit Engine
           </a>
           <a
             href={aslrUrl}
@@ -38,9 +40,21 @@ export const SuiteBar: React.FC = () => {
           </span>
           <a
             href={ebpfUrl}
-            className="px-2.5 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400 hover:text-emerald-200 transition-colors"
+            className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border hover:text-text-primary transition-colors"
           >
             eBPF &amp; XDP Lab
+          </a>
+          <a
+            href={researchUrl}
+            className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border hover:text-text-primary transition-colors"
+          >
+            Research
+          </a>
+          <a
+            href={writeupUrl}
+            className="px-2.5 py-0.5 rounded-full border border-transparent hover:border-border hover:text-text-primary transition-colors"
+          >
+            Writeup
           </a>
         </nav>
         <a
@@ -48,7 +62,7 @@ export const SuiteBar: React.FC = () => {
           className="hover:text-text-primary transition-colors"
           title="Contact & Author Profile"
         >
-          engineered by{' '}
+          by{' '}
           <strong className="text-text-primary underline decoration-accent-kernel/50 underline-offset-2">
             the 0utspoken
           </strong>
